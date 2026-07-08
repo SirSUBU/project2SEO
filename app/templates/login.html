@@ -3,8 +3,10 @@
 <h2>Log in to StudyMatch</h2>
 <form method="POST">
     {{ form.hidden_tag() }}
-    <p>{{ form.email.label }}<br>{{ form.email() }}</p>
-    <p>{{ form.password.label }}<br>{{ form.password() }}</p>
+    <p>{{ form.email.label }}<br>{{ form.email() }}
+       {% for e in form.email.errors %}<span style="color:red">{{ e }}</span>{% endfor %}</p>
+    <p>{{ form.password.label }}<br>{{ form.password() }}
+       {% for e in form.password.errors %}<span style="color:red">{{ e }}</span>{% endfor %}</p>
     <p>{{ form.submit() }}</p>
 </form>
 {% endblock %}
