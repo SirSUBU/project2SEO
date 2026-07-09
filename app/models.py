@@ -7,7 +7,14 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from app import db, login
 
-
+""" 
+    potential writeonlymapped example:
+    # Designed for collections that might contain many records
+    courses: so.WriteOnlyMapped["Course"] = so.relationship(
+        back_populates="student",
+        cascade="all, delete-orphan",
+    )
+"""
 class User(UserMixin, db.Model):
     __tablename__ = "students"
 
