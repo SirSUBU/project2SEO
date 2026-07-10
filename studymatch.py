@@ -9,3 +9,6 @@ from app.models import User
 def make_shell_context():
     return {"sa": sa, "so": so, "db": db, "User": User}
 #adding this so db is testable locally
+
+with app.app_context():
+    db.create_all()

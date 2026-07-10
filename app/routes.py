@@ -3,6 +3,12 @@ from flask_login import login_user, logout_user, login_required, current_user
 from app import app, db
 from app.models import User
 from app.forms import RegistrationForm, LoginForm
+from app.helpers.gemini_helper import generate_study_invite
+from app.helpers.youtube_helper import search_youtube
+from app.helpers.spotify_helper import get_study_playlists
+
+
+
 @app.route("/")
 def index():
     return render_template("index.html")
@@ -54,4 +60,5 @@ def logout():
 @app.route("/dashboard")
 @login_required
 def dashboard():
-    return render_template("dashboard.html")
+    playlists = get_study_playlists()
+    return render_template("dashboard.html", playlists=playlists)
