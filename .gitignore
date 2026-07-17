@@ -1,0 +1,11 @@
+venv/
+instance/
+*.db
+*.sqlite3
+__pycache__/
+*.pyc
+.env
+credentials.json
+token.json
+service_account.json
+*.sqlite.flaskenv

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-4 mb-4">
+    <div class="card h-100 shadow"><div class="card-body">
+      <h3>Spotify</h3>
+      <p>Study playlists to focus.</p>
+      <ul>{% for p in playlists %}<li><a href="{{ p.url }}" target="_blank">{{ p.title }}</a></li>{% endfor %}</ul>
+    </div></div>
+  </div>
+  <div class="col-lg-4 mb-4">
+    <div class="card h-100 shadow"><div class="card-body">
+      <h3>YouTube</h3>
+      <p>Find tutorials for your classes.</p>
+      <a class="btn btn-primary" href="https://www.youtube.com/results?search_query=study+tutorials" target="_blank">Search Tutorials</a>
+    </div></div>
+  </div>
+  <div class="col-lg-4 mb-4">
+    <div class="card h-100 shadow"><div class="card-body">
+      <h3>Gemini AI</h3>
+      <p>Generate study invites and plans.</p>
+      <a class="btn btn-success" href="https://gemini.google.com" target="_blank">Open Gemini</a>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

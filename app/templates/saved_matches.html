@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <h2>Saved Matches</h2>
+        {% if rows %}
+        <table class="table">
+          <thead><tr><th>Student</th><th>Student ID</th><th>Score</th></tr></thead>
+          <tbody>
+          {% for row in rows %}
+            <tr>
+              <td>{{ row.student.username }}</td>
+              <td>{{ row.student.id }}</td>
+              <td><span class="badge badge-primary">{{ row.match.match_score }}</span></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        <a href="{{ url_for('study_sessions') }}" class="btn btn-success">Schedule a study session</a>
+        {% else %}
+          <p>No saved matches yet. <a href="{{ url_for('matches') }}">Find matches</a>.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

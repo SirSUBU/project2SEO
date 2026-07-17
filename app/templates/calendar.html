@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body">
+        <h2>Calendar Availability</h2>
+        {% if result.ok %}
+          {% if result.busy %}
+            <p>You're busy during these times (next 7 days):</p>
+            <ul>{% for slot in result.busy %}<li>{{ slot.start }} → {{ slot.end }}</li>{% endfor %}</ul>
+          {% else %}
+            <p class="text-success">No busy times in the next 7 days — you're wide open!</p>
+          {% endif %}
+        {% else %}
+          <div class="alert alert-warning">{{ result.message }}</div>
+          <p>You can still pick a time manually.</p>
+        {% endif %}
+        <a href="{{ url_for('study_sessions') }}" class="btn btn-primary">Back to scheduling</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

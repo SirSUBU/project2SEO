@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <h2>Welcome, {{ current_user.username }}</h2>
+          <p>Everything you need for your next study session.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+
+    <!-- Spotify -->
+    <div class="col-lg-4 mb-4">
+      <div class="card h-100 shadow">
+        <div class="card-body">
+
+          <h3>Spotify</h3>
+
+          <p>Relax with study playlists while you work.</p>
+
+          <ul>
+           {% for playlist in playlists %}
+            <li>
+             <a href="{{ playlist.url }}" target="_blank">
+               {{ playlist.title }}
+             </a>
+           </li>
+           {% endfor %}
+         </ul>
+
+        </div>
+      </div>
+    </div>
+    <!-- Youtube -->
+     <div class="col-lg-4 mb-4">
+      <div class="card h-100 shadow">
+        <div class="card-body">
+
+          <h3>Youtube</h3>
+
+          <p>Find tutorials on your classes.</p>
+          
+          <a class="btn btn-primary"
+             href="http://www.youtube.com/results?search_query=study+tutorials"
+             target="_blank">
+              Search Tutorials
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Gemini -->
+    <div class="col-lg-4 mb-4">
+      <div class="card h-100 shadow">
+        <div class="card-body">
+
+          <h3>Gemini AI</h3>
+
+          <p>Create study invitations and create a study plan.</p>
+
+          <a class="btn btn-success"
+             href="https://gemini.google.com"
+             target="_blank">
+              Open Gemini
+          </a>
+
+
+        </div>
+      </div>
+    </div>
+  
+  </div>
+
+</div>
+{% endblock %}
+
+    
+            
+          
+
+         
+
+
+

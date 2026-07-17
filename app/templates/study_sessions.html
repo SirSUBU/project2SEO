@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <h2>Schedule a Study Session</h2>
+        <a href="{{ url_for('calendar') }}" class="btn btn-info mb-3">Check Calendar Availability</a>
+        <form method="POST">
+          {{ form.hidden_tag() }}
+          <div class="form-group">
+            {{ form.matched_student_id.label }}
+            {{ form.matched_student_id(class_="form-control", placeholder="Example: 2") }}
+            {% for e in form.matched_student_id.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}
+          </div>
+          <div class="form-group">
+            {{ form.suggested_time.label }}
+            {{ form.suggested_time(class_="form-control", placeholder="Example: Friday 6 PM") }}
+            {% for e in form.suggested_time.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}
+          </div>
+          <div class="form-group">
+            {{ form.topic.label }}
+            {{ form.topic(class_="form-control", placeholder="Example: Python functions") }}
+            {% for e in form.topic.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}
+          </div>
+          {{ form.submit(class_="btn btn-primary") }}
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <h3>Saved Match IDs</h3>
+        {% if saved_match_rows %}
+          <ul>{% for row in saved_match_rows %}<li>{{ row.student.username }} — ID {{ row.student.id }}</li>{% endfor %}</ul>
+        {% else %}
+          <p>No saved matches yet.</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h3>Current Sessions</h3>
+        {% if sessions %}
+          <ul>
+          {% for session in sessions %}
+            <li>{{ session.student.username }} &amp; {{ session.matched_student.username }}
+              — {{ session.suggested_time }}{% if session.topic %} — {{ session.topic }}{% endif %}</li>
+          {% endfor %}
+          </ul>
+        {% else %}
+          <p>No study sessions scheduled yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
