@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card"><div class="card-body">
+      <h3>Pod Chat <small class="text-muted">· {{ rows|length + 1 }} members</small></h3>
+      <div id="chatBox" style="height:340px; overflow-y:auto; padding:12px; background:#f7f8fa; border-radius:8px;">
+        <div style="max-width:70%; background:#eceff4; padding:8px 12px; border-radius:12px; margin:6px 0;">Hey! Want to review functions before the quiz?</div>
+        <div style="max-width:70%; background:#eceff4; padding:8px 12px; border-radius:12px; margin:6px 0;">Free Friday at 6?</div>
+        <div style="max-width:70%; background:#6c63ff; color:#fff; padding:8px 12px; border-radius:12px; margin:6px 0 6px auto;">Works for me!</div>
+      </div>
+      <div class="input-group mt-3">
+        <input id="msgInput" type="text" class="form-control" placeholder="Type a message...">
+        <div class="input-group-append">
+          <button id="sendBtn" class="btn btn-primary" type="button">Send</button>
+        </div>
+      </div>
+    </div></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body">
+      <h4>Members</h4>
+      <ul class="list-unstyled">
+        <li class="mb-2"><span class="badge badge-success">&#9679;</span> {{ current_user.username }} (you)</li>
+        {% for row in rows %}<li class="mb-2"><span class="badge badge-secondary">&#9679;</span> {{ row.student.username }}</li>{% endfor %}
+      </ul>
+    </div></div>
+  </div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('chatBox'),
+      input=document.getElementById('msgInput'),
+      btn=document.getElementById('sendBtn');
+  function send(){
+    var v=input.value.trim(); if(!v) return;
+    var b=document.createElement('div');
+    b.style.cssText="max-width:70%; background:#6c63ff; color:#fff; padding:8px 12px; border-radius:12px; margin:6px 0 6px auto;";
+    b.textContent=v; box.appendChild(b); box.scrollTop=box.scrollHeight; input.value='';
+  }
+  btn.addEventListener('click', send);
+  input.addEventListener('keydown', function(e){ if(e.key==='Enter') send(); });
+})();
+</script>
+{% endblock %}

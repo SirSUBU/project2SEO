@@ -195,3 +195,18 @@ def calendar():
 def resources():
     playlists = get_study_playlists()
     return render_template("resources.html", playlists=playlists)
+
+
+@app.route("/study-pods")
+@login_required
+def study_pods_page():
+    courses = get_student_courses(current_user.id)
+    rows = _saved_match_rows()
+    return render_template("study_pods.html", courses=courses, rows=rows)
+
+
+@app.route("/chat")
+@login_required
+def chat_page():
+    rows = _saved_match_rows()
+    return render_template("chat.html", rows=rows)

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <div class="card"><div class="card-body">
+      <h2>Your Study Pod</h2>
+      {% if courses %}<span class="badge badge-primary">{{ courses[0].course_name }}</span>{% endif %}
+      <span class="badge badge-secondary">{{ rows|length + 1 }} members</span>
+      <p class="mt-2">A small group of your saved matches studying the same course together.</p>
+    </div></div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-7">
+    <div class="card"><div class="card-body">
+      <h3>Members</h3>
+      <ul class="list-unstyled">
+        <li class="mb-2"><strong>{{ current_user.username }}</strong> (you)</li>
+        {% for row in rows %}
+          <li class="mb-2">{{ row.student.username }} &mdash; {{ row.student.major or "student" }}</li>
+        {% endfor %}
+      </ul>
+      {% if not rows %}
+        <p>No pod members yet. <a href="{{ url_for('matches') }}">Find matches</a> and save a few to build your pod.</p>
+      {% endif %}
+    </div></div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card"><div class="card-body">
+      <h3>Session</h3>
+      <p>Plan when and how your pod studies.</p>
+      <a href="{{ url_for('study_sessions') }}" class="btn btn-primary btn-block mb-2">Schedule a session</a>
+      <a href="{{ url_for('calendar') }}" class="btn btn-info btn-block mb-2">Check calendar</a>
+      <a href="{{ url_for('chat_page') }}" class="btn btn-success btn-block">Open pod chat</a>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
