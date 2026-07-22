@@ -24,6 +24,8 @@ from app.matching import (
 )
 from app.calendar_helper import check_availability
 from app.helpers.spotify_helper import get_study_playlists
+from flask import request
+from app.helpers.wikipedia_helper import search_wikipedia
 
 
 def _other_student(match):
@@ -93,6 +95,7 @@ def logout():
 @login_required
 def dashboard():
     playlists = get_study_playlists()
+<<<<<<< HEAD
     courses = get_student_courses(current_user.id)
     saved = get_saved_matches(current_user.id)
     sessions = get_study_sessions(current_user.id)
@@ -195,3 +198,23 @@ def calendar():
 def resources():
     playlists = get_study_playlists()
     return render_template("resources.html", playlists=playlists)
+=======
+    return render_template("dashboard.html", playlists=playlists)
+
+
+@app.route("/wiki", methods=["GET", "POST"])
+@login_required
+def wiki():
+  article = None
+
+  if request.method == "POST":
+
+    topic = request.form["topic"]
+    
+    article = search_wikipedia(topic)
+
+  return render_template(
+    "wiki.html",
+    article=article
+  )
+>>>>>>> 55be428 (Add Wikipedia API integration)
