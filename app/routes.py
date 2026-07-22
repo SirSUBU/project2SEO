@@ -6,6 +6,8 @@ from app.forms import RegistrationForm, LoginForm
 from app.helpers.gemini_helper import generate_study_invite
 from app.helpers.youtube_helper import search_youtube
 from app.helpers.spotify_helper import get_study_playlists
+from flask import request
+from app.helpers.wikipedia_helper import search_wikipedia
 
 
 
@@ -62,3 +64,20 @@ def logout():
 def dashboard():
     playlists = get_study_playlists()
     return render_template("dashboard.html", playlists=playlists)
+
+
+@app.route("/wiki", methods=["GET", "POST"])
+@login_required
+def wiki():
+  article = None
+
+  if request.method == "POST":
+
+    topic = request.form["topic"]
+    
+    article = search_wikipedia(topic)
+
+  return render_template(
+    "wiki.html",
+    article=article
+  )
