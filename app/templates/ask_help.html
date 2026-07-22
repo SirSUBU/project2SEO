@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body">
+      <h4>Ask for Help</h4>
+      <p class="text-muted">Enter a topic and Gemini generates practice questions to work through.</p>
+      <form method="POST">
+        <div class="form-group">
+          <label>Topic</label>
+          <input name="topic" class="form-control" placeholder="e.g. Python functions" value="{{ topic }}" required>
+        </div>
+        <div class="form-group">
+          <label>Course (optional)</label>
+          <input name="course" class="form-control" placeholder="e.g. Intro to CS">
+        </div>
+        <button class="btn btn-success btn-block" type="submit">Ask Gemini</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card"><div class="card-body">
+      <h4>Practice Questions {% if topic %}<small class="text-muted">· {{ topic }}</small>{% endif %}</h4>
+      {% if questions %}
+        <ul>
+        {% for q in questions %}<li class="mb-2">{{ q }}</li>{% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted">Your generated questions will show up here.</p>
+      {% endif %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}

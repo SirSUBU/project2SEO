@@ -1,4 +1,4 @@
-from flask import flash, redirect, render_template, url_for
+from flask import flash, redirect, render_template, url_for, request
 from flask_login import login_user, logout_user, login_required, current_user
 
 from app import app, db
@@ -210,3 +210,18 @@ def study_pods_page():
 def chat_page():
     rows = _saved_match_rows()
     return render_template("chat.html", rows=rows)
+
+
+from app.helpers.gemini_helper import generate_help_questions
+
+@app.route("/ask-help", methods=["GET", "POST"])
+@login_required
+def ask_help():
+    questions = None
+    topic = ""
+    if request.method == "POST":
+        topic = request.form.get("topic", "").strip()
+        course = request.form.get("course", "").strip()
+        if topic:
+            questions = generate_help_questions(topic, course)
+    return render_template("ask_help.html", questions=questions, topic=topic)
